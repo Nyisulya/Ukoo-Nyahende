@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <title>Orodha ya Ukoo</title>
+  <style>
+    body {
+      
+      justify-content: center;
+align-items: center;
+      font-family: Arial, sans-serif;
+      background: #f8f8f8;
+      padding: 20px;
+    }
+    form {
+      background: white;
+      padding: 15px;
+      border-radius: 5px;
+      max-width: 400px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input, select, textarea, button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 3px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #28a745;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #218838;
+    }
+    #output {
+      margin-top: 20px;
+      background: white;
+      padding: 15px;
+      border-radius: 5px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+    .member {
+      padding: 5px 0;
+      border-bottom: 1px solid #eee;
+    }
+  </style>
+</head>
+<body>
+<p align="right" align="top">prepared by Felician Joseph Nyisulya</p>
+<h2>Sajili Wana Ukoo wa Nyahende</h2>
+
+<form id="familyForm">
+  <label for="name">Jina la Mtu:</label>
+  <input type="text" id="name" required>
+
+  <label for="fatherInput">Jina la Baba:</label>
+  <input type="text" id="fatherInput" placeholder="Andika jina la baba" required>
+
+  <label for="motherInput">Jina la Mama:</label>
+  <input type="text" id="motherInput" placeholder="Andika jina la mama" required>
+
+  <label for="relationship">Uhusiano:</label>
+  <select id="relationship" required>
+    <option value="">--Chagua--</option>
+    <option value="Mtoto">Mtoto</option>
+    <option value="Mjukuu">Mjukuu</option>
+    <option value="Kitukuu">Kitukuu</option>
+    <option value="Kilembwe">Kilembwe</option>
+    <option value="Kilembwekezwe">Kilembwekezwe</option>
+    <option value="Ndugu">Ndugu</option>
+  </select>
+
+  <label for="comments">Maoni:</label>
+  <textarea id="comments" placeholder="Andika maoni"></textarea>
+
+  <button type="submit">Hifadhi</button>
+</form>
+
+<div id="output">
+  <h3>Orodha ya Wanafamilia</h3>
+  <div id="list"></div>
+</div>
+
+<script>
+  const familyMembers = [];
+
+  document.getElementById('familyForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const fatherName = document.getElementById('fatherInput').value.trim();
+    const motherName = document.getElementById('motherInput').value.trim();
+    const relationship = document.getElementById('relationship').value;
+    const comments = document.getElementById('comments').value.trim();
+
+    const newMember = {
+      name,
+      fatherName: fatherName || '---',
+      motherName: motherName || '---',
+      relationship,
+      comments: comments || '---'
+    };
+
+    familyMembers.push(newMember);
+    displayFamily();
+    this.reset();
+  });
+
+  function displayFamily() {
+    const list = document.getElementById('list');
+    list.innerHTML = "";
+    familyMembers.forEach((m, index) => {
+      list.innerHTML += `
+        <div class="member">
+          ${index + 1}. <strong>${m.name}</strong> (${m.relationship})<br>
+          Baba: ${m.fatherName}, Mama: ${m.motherName}<br>
+          Maoni: ${m.comments}
+        </div>
+      `;
+    });
+  }
+</script>
+
+</body>
+</html>
+
